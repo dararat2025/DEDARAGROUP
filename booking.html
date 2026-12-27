@@ -279,15 +279,92 @@ footer {
 
     <section class="card">
 
-   <img class="room-photo"
-     src="images/supalai-bedroom.jpg"
-     alt="Supalai Monte II accommodation"
-     onerror="this.hidden=true;document.getElementById('photoPlaceholder').hidden=false">
+   
+<div style="position:relative;">
 
-<div id="photoPlaceholder"
-     class="photo-placeholder" hidden>
-    Property photograph coming soon
-</div>   
+    <a id="fullPhoto"
+       href="supalai-bedroom.jpg"
+       target="_blank" rel="noopener">
+
+        <img id="mainPhoto"
+             class="room-photo"
+             src="supalai-bedroom.jpg"
+             alt="Supalai Monte II bedroom">
+
+    </a>
+
+    <div style="display:flex;
+                justify-content:space-between;
+                padding:10px;">
+
+        <button onclick="changePhoto(-1)">❮ Previous</button>
+
+        <button onclick="changePhoto(1)">Next ❯</button>
+
+    </div>
+
+    <div id="thumbnails"
+         style="display:flex;
+                gap:8px;
+                overflow-x:auto;
+                padding:12px;">
+    </div>
+
+</div>
+
+<script>
+
+const propertyPhotos = [
+    ["supalai-bedroom.jpg", "Bedroom"],
+    ["supalai-livingroom.jpg", "Living room"],
+    ["supalai-kitchen.jpg", "Kitchen"],
+    ["supalai-bathroom.jpg", "Bathroom"],
+    ["supalai-balcony.jpg", "Balcony"],
+    ["supalai-exterior.jpg", "Building exterior"],
+    ["supalai-rooftop.jpg", "Rooftop garden"]
+];
+
+let currentPhoto = 0;
+
+function showPhoto(index) {
+
+    currentPhoto =
+        (index + propertyPhotos.length)
+        % propertyPhotos.length;
+
+    const photo = propertyPhotos[currentPhoto];
+
+    document.getElementById("mainPhoto").src = photo[0];
+
+    document.getElementById("mainPhoto").alt = photo[1];
+
+    document.getElementById("fullPhoto").href = photo[0];
+}
+
+function changePhoto(direction) {
+    showPhoto(currentPhoto + direction);
+}
+
+propertyPhotos.forEach((photo, index) => {
+
+    const thumbnail = document.createElement("img");
+
+    thumbnail.src = photo[0];
+    thumbnail.alt = photo[1];
+    thumbnail.style.width = "85px";
+    thumbnail.style.height = "65px";
+    thumbnail.style.objectFit = "cover";
+    thumbnail.style.borderRadius = "6px";
+    thumbnail.style.cursor = "pointer";
+
+    thumbnail.onclick = () => showPhoto(index);
+
+    document.getElementById("thumbnails")
+        .appendChild(thumbnail);
+});
+
+</script>
+
 
         <div class="content">
 
