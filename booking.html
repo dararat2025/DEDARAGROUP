@@ -1,0 +1,693 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supalai Monte II | DEDARA GROUP</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f7f8f6;
+    color: #26382f;
+}
+
+header {
+    background: #233d34;
+    color: white;
+    padding: 24px;
+    text-align: center;
+}
+
+header p {
+    color: #e1d2ad;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 24px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e0e5e1;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px #00000008;
+}
+
+.room-photo {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.photo-placeholder {
+    padding: 50px 20px;
+    background: #e5eae1;
+    text-align: center;
+}
+
+.content {
+    padding: 24px;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, serif;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+.description {
+    color: #65756c;
+    line-height: 1.7;
+}
+
+.price {
+    font-size: 27px;
+    font-weight: bold;
+    color: #233d34;
+}
+
+label {
+    display: block;
+    margin: 16px 0 7px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    border: 1px solid #d8ded9;
+    background: #fff;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 15px;
+}
+
+.date-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.summary {
+    margin-top: 20px;
+    background: #f1f5f0;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 12px 0;
+}
+
+.total {
+    border-top: 1px solid #cfd8cf;
+    padding-top: 16px;
+    font-size: 22px;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.booking-button {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 16px;
+    background: #233d34;
+    color: white;
+    font-size: 17px;
+}
+
+.booking-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 24px 0;
+}
+
+.calendar-header button {
+    border: 1px solid #dce3de;
+    background: white;
+    border-radius: 8px;
+    font-size: 24px;
+    width: 42px;
+    height: 42px;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    text-align: center;
+}
+
+.weekday {
+    font-size: 13px;
+    font-weight: bold;
+    padding: 10px 0;
+    color: #737d76;
+}
+
+.day {
+    min-height: 55px;
+    border: none;
+    border-radius: 6px;
+    background: #e0efdf;
+    color: #284d2c;
+    font-size: 16px;
+}
+
+.day:hover:not(:disabled) {
+    outline: 2px solid #9c865f;
+}
+
+.day.booked {
+    background: #f6d8d8;
+    color: #a64747;
+}
+
+.day.selected {
+    background: #233d34;
+    color: white;
+}
+
+.day.checkout {
+    outline: 2px solid #233d34;
+}
+
+.day.past {
+    background: #eeeeee;
+    color: #aaaaaa;
+    cursor: not-allowed;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.square {
+    width: 15px;
+    height: 15px;
+    border-radius: 4px;
+}
+
+.notice {
+    background: #fff5df;
+    border-radius: 8px;
+    padding: 12px;
+    color: #795a23;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+#message {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #77847b;
+    font-size: 14px;
+}
+
+@media (max-width: 760px) {
+    .container {
+        grid-template-columns: 1fr;
+        margin: 15px auto;
+    }
+
+    .content {
+        padding: 18px;
+    }
+
+    .day {
+        min-height: 42px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <p>DEDARA GROUP</p>
+    <h1>Supalai Monte II Chiang Mai</h1>
+    <div>Private Accommodation</div>
+</header>
+
+<main class="container">
+
+    <section class="card">
+
+        <img class="room-photo"
+             src="images/supalai-bedroom.jpg"
+             alt="Supalai Monte II accommodation"
+             onerror="this.hidden=true;document.getElementById('photoPlaceholder').hidden=false">
+
+        <div id="photoPlaceholder"
+             class="photo-placeholder" hidden>
+            Property photograph coming soon
+        </div>
+
+        <div class="content">
+
+            <h2>Private Apartment</h2>
+
+            <p class="description">
+                Enjoy a comfortable stay in Chiang Mai.
+                Weekly cleaning service is included in
+                your accommodation price.
+            </p>
+
+            <div class="price" id="dailyPrice"></div>
+
+            <label for="currency">Display currency</label>
+
+            <select id="currency">
+                <option value="THB">THB — Thai Baht</option>
+                <option value="USD">USD — US Dollar</option>
+            </select>
+
+            <div class="date-fields">
+                <div>
+                    <label for="checkin">Check-in</label>
+                    <input type="date" id="checkin">
+                </div>
+
+                <div>
+                    <label for="checkout">Check-out</label>
+                    <input type="date" id="checkout">
+                </div>
+            </div>
+
+            <label for="guests">Number of guests</label>
+            <input type="number" id="guests" min="1" value="1">
+
+            <div class="summary">
+
+                <div class="summary-row">
+                    <span>Accommodation</span>
+                    <strong id="nightCount">0 nights</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Rental fee</span>
+                    <strong id="rent">—</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Weekly cleaning</span>
+                    <strong>Included</strong>
+                </div>
+
+                <div class="summary-row total">
+                    <strong>Estimated total</strong>
+                    <strong id="total">—</strong>
+                </div>
+
+            </div>
+
+            <p id="message" role="status"></p>
+
+            <button class="booking-button"
+                    id="bookButton" disabled>
+                Request Reservation
+            </button>
+
+            <p class="description">
+                Reservations are subject to host approval.
+                Payment is arranged securely through Stripe
+                after confirmation of availability and price.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="card content">
+
+        <h2>Room Availability</h2>
+
+        <p class="description">
+            Choose your arrival and departure dates.
+        </p>
+
+        <div class="calendar-header">
+            <button id="previous" aria-label="Previous month">‹</button>
+            <h3 id="monthTitle"></h3>
+            <button id="next" aria-label="Next month">›</button>
+        </div>
+
+        <div class="calendar" id="calendar"></div>
+
+        <div class="legend">
+            <span>
+                <i class="square" style="background:#e0efdf"></i>
+                Available to request
+            </span>
+            <span>
+                <i class="square" style="background:#f6d8d8"></i>
+                Booked
+            </span>
+            <span>
+                <i class="square" style="background:#233d34"></i>
+                Selected
+            </span>
+        </div>
+
+        <h3>Accommodation rates</h3>
+
+        <div class="summary-row">
+            <span>Daily</span>
+            <strong id="rateDaily"></strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Weekly (7 nights)</span>
+            <strong id="rateWeekly"></strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Monthly (30 nights)</span>
+            <strong id="rateMonthly"></strong>
+        </div>
+
+        <p class="notice" id="demoNotice">
+            Development preview: example prices and calendar
+            only. Live reservations and payments are not
+            connected yet.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    DEDARA GROUP | Supalai Monte II Chiang Mai, Thailand
+</footer>
+
+<script>
+
+// =========================================
+// HOST CONFIGURATION
+// =========================================
+
+// Example rental prices in Thai Baht.
+const rates = {
+    daily: 1000,
+    weekly: 6000,
+    monthly: 24000
+};
+
+// Example exchange rate. Update when required.
+const usdRate = 0.0295;
+
+// Add the Google Form booking URL later.
+const googleFormURL = "";
+
+// Keep false until the booking system is tested.
+const liveBookings = false;
+
+// Booked nights use check-in inclusive,
+// check-out exclusive date ranges.
+
+const bookings = [
+    // { start: "2027-01-10", end: "2027-01-15" }
+];
+
+// =========================================
+// CALENDAR AND PRICING
+// =========================================
+
+const $ = id => document.getElementById(id);
+
+const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Bangkok",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+}).formatToParts(new Date());
+
+function part(name) {
+    return today.find(item => item.type === name).value;
+}
+
+const todayISO =
+    part("year") + "-" + part("month") + "-" + part("day");
+
+let year = Number(part("year"));
+let month = Number(part("month")) - 1;
+
+$("checkin").min = todayISO;
+$("checkout").min = todayISO;
+
+function iso(y, m, d) {
+    return new Date(Date.UTC(y, m, d))
+        .toISOString().slice(0, 10);
+}
+
+function booked(date) {
+    return bookings.some(b =>
+        date >= b.start && date < b.end
+    );
+}
+
+function overlapping(start, end) {
+    return bookings.some(b =>
+        start < b.end && end > b.start
+    );
+}
+
+function selectDay(date) {
+    const start = $("checkin").value;
+    const end = $("checkout").value;
+
+    if (!start || end || date <= start) {
+        if (booked(date)) return;
+
+        $("checkin").value = date;
+        $("checkout").value = "";
+    } else {
+        $("checkout").value = date;
+    }
+
+    update();
+}
+
+function renderCalendar() {
+    $("calendar").innerHTML = "";
+
+    $("monthTitle").textContent =
+        new Date(year, month, 1).toLocaleDateString("en-US", {
+            month: "long",
+            year: "numeric"
+        });
+
+    ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+        .forEach(day => {
+            const el = document.createElement("div");
+            el.className = "weekday";
+            el.textContent = day;
+            $("calendar").appendChild(el);
+        });
+
+    const firstDay = new Date(year, month, 1).getDay();
+
+    const daysInMonth =
+        new Date(year, month + 1, 0).getDate();
+
+    for (let i = 0; i < firstDay; i++) {
+        $("calendar").appendChild(
+            document.createElement("div")
+        );
+    }
+
+    const start = $("checkin").value;
+    const end = $("checkout").value;
+
+    for (let day = 1; day <= daysInMonth; day++) {
+
+        const date = iso(year, month, day);
+        const button = document.createElement("button");
+
+        button.className = "day";
+        button.textContent = day;
+        button.setAttribute("aria-label", date);
+
+        if (booked(date)) {
+            button.classList.add("booked");
+
+            // A booked night may still be a valid
+            // checkout date for an earlier stay.
+            button.disabled =
+                !(start && !end && date > start);
+        }
+
+        if (date < todayISO) {
+            button.classList.add("past");
+            button.disabled = true;
+        }
+
+        if (date === start ||
+            (start && end && date > start && date < end)) {
+            button.classList.add("selected");
+        }
+
+        if (date === end) {
+            button.classList.add("checkout");
+        }
+
+        button.addEventListener("click", () => selectDay(date));
+
+        $("calendar").appendChild(button);
+    }
+}
+
+function changeMonth(amount) {
+
+    const nextMonth = new Date(year, month + amount, 1);
+
+    year = nextMonth.getFullYear();
+    month = nextMonth.getMonth();
+
+    renderCalendar();
+}
+
+function money(amount) {
+
+    const currency = $("currency").value;
+
+    const value = currency === "USD"
+        ? amount * usdRate
+        : amount;
+
+    return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: currency,
+        maximumFractionDigits: 2
+    }).format(value);
+}
+
+function calculateRent(nights) {
+
+    const months = Math.floor(nights / 30);
+    const remaining = nights % 30;
+    const weeks = Math.floor(remaining / 7);
+    const days = remaining % 7;
+
+    return months * rates.monthly
+         + weeks * rates.weekly
+         + days * rates.daily;
+}
+
+function update() {
+
+    const start = $("checkin").value;
+    const end = $("checkout").value;
+
+    $("dailyPrice").textContent =
+        money(rates.daily) + " / night";
+
+    $("rateDaily").textContent = money(rates.daily);
+    $("rateWeekly").textContent = money(rates.weekly);
+    $("rateMonthly").textContent = money(rates.monthly);
+
+    const nights = start && end
+        ? (Date.parse(end) - Date.parse(start)) / 86400000
+        : 0;
+
+    $("nightCount").textContent = "0 nights";
+    $("rent").textContent = "—";
+    $("total").textContent = "—";
+    $("bookButton").disabled = true;
+
+    if (!start || !end) {
+        $("message").textContent =
+            "Please select your check-in and check-out dates.";
+    } else if (nights <= 0 || start < todayISO) {
+        $("message").textContent =
+            "Please choose valid future accommodation dates.";
+    } else if (overlapping(start, end)) {
+        $("message").textContent =
+            "These dates overlap an existing reservation.";
+    } else {
+
+        const total = calculateRent(nights);
+
+        $("nightCount").textContent = nights + " nights";
+        $("rent").textContent = money(total);
+        $("total").textContent = money(total);
+
+        $("message").textContent =
+            $("currency").value === "USD"
+            ? "USD is an indicative conversion. Host approval required."
+            : "Estimated price. Host approval required.";
+
+        $("bookButton").disabled =
+            !liveBookings || !googleFormURL;
+    }
+
+    renderCalendar();
+}
+
+$("previous").addEventListener("click", () => changeMonth(-1));
+$("next").addEventListener("click", () => changeMonth(1));
+
+$("checkin").addEventListener("change", update);
+$("checkout").addEventListener("change", update);
+$("currency").addEventListener("change", update);
+$("guests").addEventListener("change", update);
+
+$("bookButton").addEventListener("click", () => {
+
+    if (liveBookings && googleFormURL) {
+        window.open(googleFormURL, "_blank", "noopener");
+    }
+
+});
+
+update();
+</script>
+
+</body>
+</html>
