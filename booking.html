@@ -144,6 +144,10 @@ el("checkout").addEventListener("change",()=>{end=el("checkout").value;render();
 el("clear").addEventListener("click",()=>{start="";end="";render();});
 el("currency").addEventListener("change",render);
 el("request").addEventListener("click",()=>{
+  if (!start || !end || (Date.parse(end) - Date.parse(start)) / 86400000 < 7) {
+  alert("Minimum stay is 7 nights.");
+  return;
+}
   window.open("https://docs.google.com/forms/d/e/1FAIpQLSdDnHsz-oKt6b6s7gziGnW7Ff4s8-LzXpU_jl-M3uNmOG8wFQ/viewform","_blank","noopener,noreferrer");
 });
 render();
