@@ -141,6 +141,9 @@ el("checkin").addEventListener("change",()=>{start=el("checkin").value;if(end&&e
 el("checkout").addEventListener("change",()=>{end=el("checkout").value;render();});
 el("clear").addEventListener("click",()=>{start="";end="";render();});
 el("currency").addEventListener("change",render);
+el("request").addEventListener("click",()=>{
+  window.open("https://docs.google.com/forms/d/e/1FAIpQLSdDnHsz-oKt6b6s7gziGnW7Ff4s8-LzXpU_jl-M3uNmOG8wFQ/viewform","_blank","noopener,noreferrer");
+});
 render();
 })();
 </script>
