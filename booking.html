@@ -54,8 +54,8 @@
 // EDIT THESE SETTINGS when your actual rates and booking dates are confirmed.
 const settings = {
   dailyTHB: 1500, weeklyTHB: 10000, monthlyTHB: 46500,
-  usdPerTHB: 0.0295, // example exchange rate, not a live quote
-  bookedRanges: [], // add confirmed stays: {start:"2026-12-28",end:"2027-01-06"}; end is checkout
+  usdPerTHB: 0.0295,
+  bookedRanges: [{start:"2026-12-28", end:"2027-01-06"}],
 };
 const el = id => document.getElementById(id);
 const photos = Array.from(document.querySelectorAll("#thumbs button"));
