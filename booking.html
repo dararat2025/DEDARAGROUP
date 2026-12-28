@@ -134,6 +134,7 @@ function render(){
  const n=valid?Math.round((dateOf(end)-dateOf(start))/DAY):0;
  el("nights").textContent=valid?n+" night"+(n===1?"":"s"):"—";
  el("estimate").textContent=valid?money(quote(n)):"—";
+el("request").disabled=!valid;
 }
 el("prevMonth").addEventListener("click",()=>{shown.setUTCMonth(shown.getUTCMonth()-1);render();});
 el("nextMonth").addEventListener("click",()=>{shown.setUTCMonth(shown.getUTCMonth()+1);render();});
