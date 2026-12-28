@@ -126,6 +126,7 @@ function render(){
  else if(start&&busy(start))message="The arrival date is already booked.";
  else if(start&&end){
   if(end<=start)message="Check-out must be after check-in.";
+   else if((dateOf(end)-dateOf(start))/DAY<7)message="Minimum stay is 7 nights."; 
   else if(overlaps(start,end))message="These dates overlap an existing booking. Please select other dates.";
   else{valid=true;message="Dates selected. Availability must be confirmed by the host.";}
  }
