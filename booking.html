@@ -61,6 +61,30 @@ const settings = {
   usdPerTHB: 0.0295,
   bookedRanges: [{start:"2026-12-28", end:"2027-01-06"}],
 };
+  
+const propertyRegistry = {
+  CM001: {
+    name: "Private Luxury Apartment",
+    location: "Chiang Mai Night Bazaar",
+    image: "chiang-mai-night-bazaar.png",
+    bookingReady: false
+  },
+
+  CM002: {
+    name: "Supalai Monte I",
+    location: "Chiang Mai",
+    image: "monte-1-building.jpg.png",
+    bookingReady: true
+  },
+
+  PT001: {
+    name: "Luxury Private Apartment",
+    location: "Pattaya City",
+    image: "pattaya-luxury-apartment.png",
+    bookingReady: false
+  }
+};
+
 const el = id => document.getElementById(id);
 const photos = Array.from(document.querySelectorAll("#thumbs button"));
 let photoIndex = 0;
