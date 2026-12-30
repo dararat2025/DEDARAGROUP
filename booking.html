@@ -84,7 +84,30 @@ const propertyRegistry = {
     bookingReady: false
   }
 };
+const PRICING_API_URL =
+  "https://script.google.com/macros/s/AKfycbywa1VFGo3OOFTd55UkCZhKdj8iSotX-MzCe5b2FKd_4RJBrSMe4ask_7mVwa6jMSGf/exec";
 
+let pricingRules = [];
+
+async function loadPricingRules() {
+  const response = await fetch(PRICING_API_URL, {
+    cache: "no-store",
+    credentials: "omit"
+  });
+
+  if (!response.ok) {
+    throw new Error("Unable to load pricing.");
+  }
+
+  const data = await response.json();
+
+  if (!Array.isArray(data) || !data.length) {
+    throw new Error("Pricing data unavailable.");
+  }
+
+  pricingRules = data;
+  return pricingRules;
+}
 const el = id => document.getElementById(id);
 const photos = Array.from(document.querySelectorAll("#thumbs button"));
 let photoIndex = 0;
