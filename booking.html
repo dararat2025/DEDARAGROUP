@@ -139,10 +139,77 @@ function money(n){
  const currency=el("currency").value;
  return new Intl.NumberFormat(currency==="USD"?"en-US":"en-TH",{style:"currency",currency,maximumFractionDigits:currency==="USD"?2:0}).format(currency==="USD"?n*settings.usdPerTHB:n);
 }
-function quote(n){
- const months=Math.floor(n/30);n%=30;
- const weeks=Math.floor(n/7);n%=7;
- return months*settings.monthlyTHB+weeks*settings.weeklyTHB+n*settings.dailyTHB;
+
+  const activePropertyId = "CM002";
+
+function getNightlyPrice(date) {
+  const rules = pricingRules.filter(
+    r => r.propertyId === activePropertyId
+  );
+
+  const special = rules.slice().reverse().find(
+    r => r.ruleType === "Override" &&
+         date >= r.startDate &&
+         date <= r.endDate
+  );
+
+  const standard = rules.find(
+    r => r.ruleType === "Standard"
+  );
+
+  const rate = special || standard;
+
+  return rate &&
+    Number.isFinite(rate.nightlyTHB) &&
+    rate.nightlyTHB > 0
+    ? rate.nightlyTHB
+    : null;
+}
+function quote(n) {
+  const standard = pricingRules.find(
+    r => r.propertyId === activePropertyId &&
+         r.ruleType === "Standard"
+  );
+
+  if (!standard || n < 1) return null;
+
+  let total = 0;
+  let specialPricing = false;
+
+  for (let i = 0; i < n; i++) {
+    const date = iso(
+      new Date(dateOf(start).getTime() + i * DAY)
+    );
+
+    const price = getNightlyPrice(date);
+
+    if (price === null) return null;
+
+    total += price;
+
+    if (price !== standard.nightlyTHB) {
+      specialPricing = true;
+    }
+  }
+
+  if (specialPricing) return total;
+
+  let remaining = n;
+  total = 0;
+
+  if (standard.monthlyTHB > 0) {
+    total += Math.floor(remaining / 30) *
+             standard.monthlyTHB;
+    remaining %= 30;
+  }
+
+  if (standard.weeklyTHB > 0) {
+    total += Math.floor(remaining / 7) *
+             standard.weeklyTHB;
+    remaining %= 7;
+  }
+
+  return total + remaining * standard.nightlyTHB;
 }
 function render(){
  el("checkin").min=today;el("checkout").min=start?dayAfter(start):dayAfter(today);
@@ -157,6 +224,20 @@ function render(){
  for(let d=1;d<=count;d++){
   const s=iso(new Date(Date.UTC(year,month,d))),b=document.createElement("button");
   b.type="button";b.className="day";b.textContent=d;
+
+   const nightly = getNightlyPrice(s);
+
+if (s >= today && !busy(s) && nightly !== null) {
+  const priceLabel = document.createElement("span");
+
+  priceLabel.textContent = money(nightly);
+  priceLabel.style.display = "block";
+  priceLabel.style.fontSize = "10px";
+  priceLabel.style.lineHeight = "1.2";
+
+  b.style.minHeight = "48px";
+  b.appendChild(priceLabel);
+}
   if(s<today){b.classList.add("old");b.disabled=true;}
   else if(busy(s)){b.classList.add("unavailable");b.disabled=!(start&&!end&&s>start&&!overlaps(start,s));}
   if(start&&s>=start&&(!end?s===start:s<end))b.classList.add("selected");
@@ -169,7 +250,20 @@ function render(){
   });
   el("calendar").appendChild(b);
  }
- el("daily").textContent=money(settings.dailyTHB);el("weekly").textContent=money(settings.weeklyTHB);el("monthly").textContent=money(settings.monthlyTHB);
+ const displayedRate = pricingRules.find(
+  r => r.propertyId === activePropertyId &&
+       r.ruleType === "Standard"
+);
+
+el("daily").parentElement.style.display = "none";
+el("weekly").parentElement.style.display = "none";
+
+el("monthly").textContent =
+  displayedRate?.monthlyTHB > 0
+    ? money(displayedRate.monthlyTHB) : "—";
+
+el("monthly").previousElementSibling.textContent =
+  "Monthly (standard dates)";
  el("exchange").textContent=el("currency").value==="USD"?"USD estimates use an illustrative exchange rate.":"Rental estimates are in Thai baht.";
  let message="Select your arrival and departure dates.",valid=false;
  if(start&&!end)message="Now select your check-out date.";
@@ -181,12 +275,37 @@ function render(){
   else if(overlaps(start,end))message="These dates overlap an existing booking. Please select other dates.";
   else{valid=true;message="Dates selected. Availability must be confirmed by the host.";}
  }
- el("selectionMessage").textContent=message;
- el("selectionMessage").className=valid?"success":"muted";
- const n=valid?Math.round((dateOf(end)-dateOf(start))/DAY):0;
- el("nights").textContent=valid?n+" night"+(n===1?"":"s"):"—";
- el("estimate").textContent=valid?money(quote(n)):"—";
-el("request").disabled=!valid;
+const ratesReady = pricingRules.some(
+  r => r.propertyId === activePropertyId &&
+       r.ruleType === "Standard" &&
+       Number.isFinite(r.nightlyTHB) &&
+       r.nightlyTHB > 0
+);
+
+const n = valid
+  ? Math.round((dateOf(end) - dateOf(start)) / DAY)
+  : 0;
+
+const amount = valid && ratesReady
+  ? quote(n)
+  : null;
+
+if (!ratesReady) {
+  valid = false;
+  message = "Live prices are loading or unavailable. Please refresh if this continues.";
+} else if (
+  valid && (!Number.isFinite(amount) || amount <= 0)
+) {
+  valid = false;
+  message = "Unable to calculate the price for these dates.";
+}
+
+el("selectionMessage").textContent = message;
+el("selectionMessage").className = valid ? "success" : "muted";
+
+el("nights").textContent = valid ? n + " nights" : "—";
+el("estimate").textContent = valid ? money(amount) : "—";
+el("request").disabled = !valid; 
 }
 el("prevMonth").addEventListener("click",()=>{shown.setUTCMonth(shown.getUTCMonth()-1);render();});
 el("nextMonth").addEventListener("click",()=>{shown.setUTCMonth(shown.getUTCMonth()+1);render();});
@@ -202,6 +321,16 @@ el("request").addEventListener("click",()=>{
   window.open("https://docs.google.com/forms/d/e/1FAIpQLSdDnHsz-oKt6b6s7gziGnW7Ff4s8-LzXpU_jl-M3uNmOG8wFQ/viewform","_blank","noopener,noreferrer");
 });
 render();
+
+loadPricingRules()
+  .then(() => {
+    render();
+  })
+  .catch(error => {
+    pricingRules = [];
+    console.error("DEDARA pricing error:", error);
+    render();
+  });
 })();
 </script>
 </body>
