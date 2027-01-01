@@ -306,7 +306,7 @@ el("monthly").previousElementSibling.textContent =
   if(end<=start)message="Check-out must be after check-in.";
    else if((dateOf(end)-dateOf(start))/DAY<7)message="Minimum stay is 7 nights."; 
   else if(overlaps(start,end))message="These dates overlap an existing booking. Please select other dates.";
-  else{valid=true;message="Dates selected. Availability must be confirmed by the host.";}
+ else{valid=true;message="All reservation requests are subject to availability, applicable local requirements and written confirmation by DEDARAGROUP.";}
  }
 const ratesReady = pricingRules.some(
   r => r.propertyId === activePropertyId &&
